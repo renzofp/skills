@@ -1,0 +1,6 @@
+interface:
+  display_name: "Attack"
+  short_description: "Implement, review, test and assess commit readiness"
+  default_prompt: "Use $attack to implement the agreed change."
+policy:
+  allow_implicit_invocation: false
