@@ -4,14 +4,14 @@ Reusable skills for working across projects. Invoke either skill explicitly in a
 
 | Skill | When to use it |
 | --- | --- |
-| [`$attack`](attack/SKILL.md) | Once you've agreed on a solution, implement it with subagents, review the changes, run tests and assess commit readiness. |
-| [`$verify`](verify/SKILL.md) | Check existing changes or review findings, determine whether the branch introduced an issue and assess commit readiness. This skill can add tests but leaves application code untouched. |
+| [`$attack`](attack/SKILL.md) | Once you've agreed on a solution, implement it with subagents, review the changes, run unit tests and assess commit readiness. |
+| [`$verify`](verify/SKILL.md) | Check existing changes or review findings, determine whether the branch introduced an issue and assess commit readiness. Run unit tests, Playwright and manual browser checks. This skill can add tests but leaves application code untouched. |
 
 ## Examples
 
 ```text
 $attack Implement the pagination fix we agreed on.
-$verify Check whether this branch introduced the duplicate rows reported in review.
+$verify Confirm that paging through results shows no duplicate rows.
 ```
 
 ## Install on macOS or Linux
