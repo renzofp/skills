@@ -24,10 +24,10 @@ Do not write, run or delegate browser tests. List any needed browser checks in t
 
 1. Assign UI work to `frontend` and logic, APIs and persistence to `backend`. Request the smallest complete fix using existing patterns and focused unit regression tests where warranted. Avoid unrelated cleanup, speculative abstractions and unnecessary dependencies.
 2. Integrate the changes. Assign independent, read-only reviews to `behavior_validator` for correctness and regressions and `change_auditor` for scope and complexity. Add `security_reviewer` for sensitive changes. Supply the original requirements and actual changes without the implementers' conclusions.
-3. Verify findings against the code. Assign justified, in-scope corrections to a fresh `frontend` or `backend` agent and recheck affected behavior. Avoid cosmetic churn and open-ended review cycles.
+3. Verify findings against the code. Assign justified, in-scope corrections to a fresh `frontend` or `backend` agent and recheck affected behavior. If a fix causes a regression, reassess the approach before patching further. Avoid cosmetic churn and open-ended review cycles.
 
 ## Verify and report
 
 - Run relevant unit tests on the final changes. Report results and distinguish confirmed pre-existing failures from unknown causes.
 - Summarize changes, review findings, resolutions and remaining risks. List each changed file with lines added and deleted.
-- List outstanding browser workflows and expected outcomes. Factor these gaps into commit readiness. If ready, suggest a short commit message per affected repository.
+- List outstanding browser workflows and expected outcomes. State which changes are ready to commit and which material gaps limit that judgment, even when unit tests pass. If ready, suggest a short commit message per affected repository.

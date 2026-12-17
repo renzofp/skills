@@ -31,7 +31,9 @@ explain decisions in chat and check the final changes for new comments.
   [delegation policy](delegation.md) for substantive work.
 - Document material changes to behavior, setup or policy and work that needs
   resuming. Prefer short updates to existing documents.
-- Report changes, exact checks and results. Explain any checks that could not run.
+- Report changes, exact checks and results. Distinguish what was configured,
+  what ran and what was verified end to end. Flag unverified assumptions and
+  explain any checks that could not run.
 
 ## Living handoffs
 

@@ -14,10 +14,11 @@ ask which incident, history range or instruction set to examine.
 
 - **Specific correction** — Compare what happened with what the user expected.
   Identify the decision that led to the mistake and what was known then.
-- **Recurring mistakes** — Examine only authorized history within scope,
-  including relevant chats when available. Cite two independent incidents with
-  the same underlying cause before calling a pattern recurring. Retries and
-  retellings of one incident count once. Report gaps in coverage.
+- **Recurring mistakes** — Examine only authorized history in scope, including
+  relevant chats when available. Report how you selected it, how many conversations
+  and turns you reviewed and any coverage limits. Cite two independent incidents
+  with the same cause before calling a pattern recurring. Count retries, duplicate
+  records and retellings of one incident once.
 - **Instruction hygiene** — Trace which instructions apply, where they load and
   which take precedence. Flag conflicts, duplication, obsolete rules and advice
   already enforced elsewhere. Preserve meaningful exceptions.
@@ -25,8 +26,9 @@ ask which incident, history range or instruction set to examine.
 Separate bugs from preferences and project conventions. Keep fixes local unless
 the user confirms broader intent. Check whether an existing rule was missing,
 unavailable at the decision point, ambiguous, overridden or simply ignored.
-Distinguish evidence from hypotheses. If the evidence supports no durable
-change, say so and stop.
+Distinguish evidence from hypotheses. Check later fixes and current safeguards.
+Recommend changes only for remaining gaps. If none warrant a durable change,
+say so and stop.
 
 ## Propose prevention
 

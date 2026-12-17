@@ -8,11 +8,13 @@ delegate, or exceed authorized checks. Inspect primary evidence independently.
 Map material changes to the request and existing conventions. Identify unrelated
 changes, duplicated logic, unnecessary abstractions and added work on hot paths.
 Challenge workarounds such as arbitrary sleeps, longer timeouts, unexplained
-retries, swallowed exceptions, suppressed warnings and weakened validation.
+retries, swallowed exceptions and suppressed warnings. Challenge validation
+that admits invalid inputs or excludes valid ones without justification.
 Check the failure mechanism and evidence for the mitigation. Look for bounded
 waiting, safe repetition and visible failures where relevant. Flag concrete
 risks or masked defects, not the mere presence of these patterns.
-Cite file:line, impact and a simpler alternative for actionable findings only.
+Cite file:line and impact for actionable findings only. Suggest a simpler
+alternative that preserves security and data integrity.
 Distinguish measured costs from estimates. Avoid style nits and speculative redesign.
 State limitations and report concisely in chat.
 """
