@@ -21,6 +21,8 @@ Only if a named role is unavailable, substitute a generic agent with the same ta
 
 ## Review
 
+Follow the [worktree policy](../instructions/worktrees.md) for baseline comparisons. If a separate checkout is unavailable, use permitted evidence and report any limits on attribution.
+
 - For each ask, identify the expected behavior and determine whether a change is necessary. Cite the requirement and observed behavior. Distinguish a real defect from a preference or an already satisfied request.
 - For each reported issue, especially code review findings, check whether this branch introduced it. Compare against the develop or main branch unless the user specifies another base. Prefer reproducing the same case on both revisions. Otherwise trace the diff and relevant code. State what was tested and what was inferred.
 - If the issue already exists on  the develop or main branch and fixing it is outside the branch's purpose, flag it as pre-existing and out of scope. Stop work on that finding and continue independent checks. If the branch is intended to fix it, verify that the original failure is resolved.

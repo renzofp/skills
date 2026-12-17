@@ -5,7 +5,11 @@ description: Run $attack and $validate unattended after agreeing on a solution. 
 
 ## Workflow
 
-Read [`$attack`](../attack/SKILL.md) and [`$validate`](../validate/SKILL.md). Respect each skill's constraints within its phase. Treat each phase's report as a handoff to the coordinator. Continue automatically when the phase ends.
+Read [`$attack`](../attack/SKILL.md) and [`$validate`](../validate/SKILL.md). Respect each skill's constraints within its phase.
+
+Follow the [worktree policy](../instructions/worktrees.md) before starting or resuming. Unattended operation grants no permission to create or remove worktrees. Defer any work that requires unapproved isolation.
+
+Start or resume the [living handoff](../instructions/working-agreements.md#living-handoffs) before implementation. The coordinator updates it between phases using each phase's report, then continues automatically. Record whether the correction round has been used so resuming cannot reset the limit.
 
 Use the named `agent_type` assignments and fallbacks in each skill. The coordinator runs both phases. Do not spawn an extra team around them.
 

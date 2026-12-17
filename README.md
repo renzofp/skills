@@ -29,6 +29,12 @@ $validate Confirm that paging through results shows no duplicate rows.
 Edit the TOML files here. The skills also work without these specialists.
 The optional `context_explorer` comes from a separate jbcontext setup.
 
+## Optional worktrees
+
+Supercodex uses the current checkout by default. The [worktree policy](instructions/worktrees.md)
+requires separate explicit approval for creation and removal, including during
+`$overnight`. No installer flag is needed.
+
 ## Install on macOS or Linux
 
 Run from the checkout root. No Linus checkout is required. This adds a reference
@@ -44,6 +50,12 @@ and [delegation policy](instructions/delegation.md) in the active global
 `AGENTS.md` or nonempty `AGENTS.override.md`. Existing content stays in place.
 `CODEX_HOME` overrides the Codex directory. Run from a stable location and
 start a fresh chat after installing. Re-run to pick up new roles or skills.
+
+The installer requires Git and adds `.supercodex/handoffs/` once to your global
+ignore file. It uses `core.excludesFile` when configured, otherwise
+`$XDG_CONFIG_HOME/git/ignore` or `~/.config/git/ignore`. It leaves repository
+files and Git settings alone. An explicit `/dev/null` disables this step.
+Already tracked handoffs remain tracked.
 
 Use `--linus /absolute/path/to/linus` to set up that checkout's local
 `.agents/toolkit` reference. Combine it with `--git-rules` if desired.

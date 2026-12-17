@@ -26,6 +26,8 @@ approach; stop unproductive work and retain useful findings.
 If delegation is unavailable or restricted, report the limitation and proceed within the
 authorized scope when feasible.
 
+Give every delegate the assigned checkout path. Subagents must never create or
+remove [worktrees](worktrees.md), including during cleanup.
 Include the [code comment rule](working-agreements.md#code-comments) in every
 assignment that permits edits, including fresh and fallback agents.
 Give agents their task, file ownership, references, dependencies/interfaces, authorized

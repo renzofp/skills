@@ -6,6 +6,8 @@ active project or authorize edits elsewhere.
 
 - Make the smallest change that solves the request. Prefer existing local patterns over
   unrelated cleanup, modernization, or new abstractions.
+- Stay in the current checkout by default. Follow the [worktree policy](worktrees.md).
+  Never create or remove a worktree without the user's explicit approval for that action.
 
 ## Code comments
 
@@ -37,6 +39,26 @@ Check the final changes for comments introduced by any agent.
   factual answers, trivial wording changes and obvious isolated edits directly.
 - Report what changed and the exact checks run. If a check could not run, state the
   reason instead of claiming success.
+
+## Living handoffs
+
+Use one handoff for every `$overnight` run and for substantial tasks where losing
+context would mean repeating work. Skip it for small fixes and routine checks
+outside `$overnight`.
+
+- The coordinator alone maintains the handoff. At the start, reuse the project's
+  existing task handoff or progress entry. Otherwise use
+  `.supercodex/handoffs/<task-id>.md` in the active project, with a distinct ID
+  per task. Never create a separate log for each phase or agent.
+- On resume, read the handoff and check it against current instructions, files
+  and evidence before continuing. A checkpoint grants no new permissions.
+- Record the goal and constraints up front. Refresh the same entry after meaningful
+  milestones, when blocked, and before pausing or finishing. Replace stale state
+  with current status, completed work, checks and gaps, blockers and the next
+  authorized action. Link existing specs and decisions. Omit step-by-step history.
+- Mark finished work complete. Include the handoff location in the final report.
+  Respect write restrictions. If no file update is permitted, give the checkpoint
+  in chat and say it was not saved.
 
 ## User input during implementation
 

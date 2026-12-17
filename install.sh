@@ -16,6 +16,22 @@ done
 
 fail() { echo "$*" >&2; exit 1; }
 
+global_excludes_file() (
+    unset GIT_DIR GIT_WORK_TREE GIT_CONFIG GIT_CONFIG_PARAMETERS
+    export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_COUNT=0
+    git -C / config --includes --path --get core.excludesFile || {
+        [[ $? == 1 ]] || exit 1
+        printf '%s/git/ignore\n' "${XDG_CONFIG_HOME:-$HOME/.config}"
+    }
+)
+
+ignore_file=$(global_excludes_file) || fail "Could not read global Git configuration."
+handoff_pattern='.supercodex/handoffs/'
+[[ "$ignore_file" == /* ]] || fail "Expected an absolute global Git ignore path: $ignore_file"
+if [[ "$ignore_file" != /dev/null && ( -e "$ignore_file" || -L "$ignore_file" ) ]]; then
+    [[ -f "$ignore_file" && -r "$ignore_file" ]] || fail "Cannot read Git ignore file: $ignore_file"
+fi
+
 if [[ -n "$linus" ]]; then
     [[ -f "$linus/docs/agents/working-agreements.md" ]] || fail "Unexpected Linus checkout: $linus"
 fi
@@ -69,7 +85,24 @@ if [[ -f "$guide" ]] && grep -Fq 'Read and apply the Supercodex working agreemen
     fail "Update the existing Supercodex reference in $guide before reinstalling."
 fi
 
+install_handoff_ignore() {
+    if [[ "$ignore_file" == /dev/null ]]; then
+        echo "Global Git ignores disabled via /dev/null. Skipping handoff pattern." >&2
+        return
+    fi
+    if [[ -f "$ignore_file" ]] && grep -Fxq -e "$handoff_pattern" -e "$handoff_pattern"$'\r' "$ignore_file"; then
+        return
+    fi
+    mkdir -p "$(dirname "$ignore_file")"
+    if [[ -s "$ignore_file" && -n "$(tail -c 1 "$ignore_file")" ]]; then
+        printf '\n' >> "$ignore_file"
+    fi
+    printf '%s\n' "$handoff_pattern" >> "$ignore_file"
+    echo "Added $handoff_pattern to $ignore_file"
+}
+
 for phase in check install; do
+    if [[ "$phase" == install ]]; then install_handoff_ignore; fi
     for file in "$repo"/*/SKILL.md; do
         [ -s "$file" ] || continue
         skill=${file%/*}
