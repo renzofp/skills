@@ -1,0 +1,6 @@
+interface:
+  display_name: "Create Validation Skill"
+  short_description: "Build or refresh a project-local validation skill"
+  default_prompt: "Use $create-validation-skill to investigate this app and create or update its project-local validation skill and feature maps."
+policy:
+  allow_implicit_invocation: false

@@ -6,6 +6,7 @@ Reusable skills for working across projects. Invoke a skill explicitly in a Code
 | --- | --- |
 | [`$inspect`](inspect/SKILL.md) | Investigate reports and review comments read-only. Assess the evidence, impact and proposed fix before deciding what to change. |
 | [`$attack`](attack/SKILL.md) | Once you've agreed on a solution, implement it with subagents, review the changes, run unit tests and assess commit readiness. |
+| [`$create-validation-skill`](create-validation-skill/SKILL.md) | Create or update a validation guide and feature maps in the current app's repository. |
 | [`$overnight`](overnight/SKILL.md) | Run `$attack` and `$validate` unattended, then fix confirmed in-scope findings and recheck the changes. |
 | [`$validate`](validate/SKILL.md) | Check existing changes or review findings, determine whether the branch introduced an issue and assess commit readiness. Run unit tests, Playwright and manual browser checks. This skill can add tests but leaves application code untouched. |
 | [`$grill-me`](third-party-skills/grill-me/SKILL.md) | Refine a plan through an interview in chat. |
@@ -19,8 +20,20 @@ Reusable skills for working across projects. Invoke a skill explicitly in a Code
 $inspect Copilot says an empty page can skip records. Can that happen through a real caller?
 $attack Implement the pagination fix we agreed on.
 $overnight Implement and verify the agreed pagination fix while I'm away.
+$create-validation-skill Map the search app's pagination and empty results workflows.
 $validate Confirm that paging through results shows no duplicate rows.
 ```
+
+## Project validation
+
+Run `$create-validation-skill` in the target repository. It keeps the app guide at
+`.agents/skills/validate-<app>/SKILL.md` and links user workflows under
+`features/` beside it. Keep these files with the app. Rerun the generator for
+affected workflows when the app changes.
+
+`$validate` works on its own. It uses matching local guidance when available
+and reports evidence of the action and its outcome. For example, after saving
+a preference, reload and check that the new value persists.
 
 ## Subagents
 
@@ -44,7 +57,7 @@ to your global Codex instructions and links the contents described below.
 bash install.sh
 ```
 
-The installer uses only local files. It links all eight skills into `~/.agents/skills/` and roles into
+The installer uses only local files. It links all nine shared skills into `~/.agents/skills/` and roles into
 `~/.codex/agents/`. It adds one reference to the [working agreements](instructions/working-agreements.md)
 and [delegation policy](instructions/delegation.md) in the active global
 `AGENTS.md` or nonempty `AGENTS.override.md`. Existing content stays in place.

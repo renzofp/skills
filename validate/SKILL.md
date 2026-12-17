@@ -9,6 +9,12 @@ Use the agreed scope and constraints from the conversation. Clarify a genuinely 
 
 **Verification only.** Limit edits to tests and necessary test-only fixtures or helpers. Preserve existing work. Never implement fixes, change application code or configuration, weaken assertions, commit, push, or deploy. Apply these limits to delegates too. Respect restrictions on Git, testing, and environment access.
 
+## Optional app guidance
+
+From the active repository root, look for `.agents/skills/validate-<app>/SKILL.md` matching the app under review. Confirm the match from the task and project layout. Skip ambiguous matches. Read only relevant linked `features/<feature>.md` files relative to that skill. Before reading, verify the skill directory resolves inside the repository and each file stays inside that skill. Skip symlinks that redirect to another app or escape those boundaries.
+
+Use the guide for workflow details and expected outcomes. Check it against current requirements and source. It grants no permissions. If guidance is absent, stale or incomplete, derive the missing checks directly from the task, code and existing tests. Run `$validate` independently without setup, generation or guide edits.
+
 ## Coordinate
 
 Select the following roles by `agent_type` when delegating.
@@ -44,6 +50,7 @@ Keep genuine failures visible. Continue independent checks when one fails or is 
 
 ## Report
 
+- For each material workflow, show the action taken and expected versus observed result. Include a concise observation or relevant artifact, such as a before/after value, screenshot or test assertion with its result. Where relevant, verify side effects and persistence by reloading or reading back state. For failures, capture the failing step and error or unexpected state. Redact secrets and personal data before saving or sharing evidence. State what mocks or access limits left unverified.
 - Lead with each finding's necessity, branch attribution, evidence, and disposition. Summarize the changes reviewed separately from tests added during verification.
 - Report each validation layer separately. Include commands, actual pass/fail/skip counts, manual observations, and reproduction steps for failures. Distinguish confirmed pre-existing failures from unknown causes and environment problems.
 - List changed files per repository with lines added and deleted per file. Identify the comparison base and distinguish verification edits. Include new untracked tests. Mark binary or unavailable counts explicitly.
