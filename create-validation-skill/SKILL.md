@@ -1,13 +1,33 @@
 ---
 name: create-validation-skill
-description: Create or refresh an app-specific validation skill and linked feature maps in the active project. Use when explicitly asked to teach future agents how to run and exercise that app.
+description: Create or refresh a validation skill and feature maps for one app by default. On explicit request, preview apps read-only or generate guides in batch across a workspace.
 ---
 
 # Create a validation skill
 
-## Identify the target
+## Choose the mode
 
-Follow project instructions and permissions. Resolve the real repository root. Identify the app from the request, manifests and existing skills. Ask if ambiguous.
+- **Single app (default).** Identify one app from the request, manifests and existing skills. Ask if ambiguous. A parent folder alone never implies batch generation.
+- **Discovery only.** For a preview, dry run or no-write request, inventory the requested scope and stop. This takes precedence over generation. Use read-only inspection only. Never write files (including handoffs), run project code, launch apps or perform smoke checks.
+- **Batch.** Generate or refresh guides only when explicitly asked for multiple apps or all apps under a folder. Respect named targets and exclusions. Clarify an unclear scope before writing.
+
+## Inventory for discovery and batch
+
+1. Inspect the requested scope read-only. Find repository roots, including nested repositories and independently runnable apps in monorepos. If the owning repository root is outside the requested folder, report the app as blocked unless that root is also authorized. Skip symlinked directories, dependencies, virtual environments, build output, caches and archived projects. Deduplicate by real repository and app path.
+2. Follow each project's instructions and permissions. Confirm runnable apps from manifests, launch tasks and entry points. A manifest alone is insufficient. Match existing guides by app identity and preserve their names. Apply the output checks below before reading guides. Block ambiguous ownership, escaping paths and conflicting output names for all affected apps.
+3. Present a numbered list grouped by repository. Show each app, proposed guide path and action (create or review for refresh). List skipped and blocked targets separately with reasons and any coverage gaps. **Discovery ends here.**
+
+## Select apps for batch generation
+
+Keep the inventory read-only. Before writing, ask which eligible apps to include. Recommend a selection with a brief reason. Accept numbers, unambiguous names, all eligible apps, new guides only or cancel. Wait for an explicit selection, even when the initial request says “all”. If input is unavailable, return the preview and stop.
+
+Reuse a recent preview when the user selects from it. Recheck the selected targets, paths and actions before writing. Clarify ambiguous choices or changed mappings. Never add newly discovered apps to a confirmed selection or refresh existing guides under “new only”.
+
+Process only selected apps using the steps below. When permitted, parallelize independent investigations in bounded groups using `frontend` for UI and `backend` for services or CLI apps. Give each delegate its project constraints and read-only scope. Investigate directly when unavailable. The coordinator owns writes. Continue past blocked apps.
+
+## Check each target
+
+Follow project instructions and permissions. Resolve the app's real repository root. In a monorepo, use a distinct skill per app at that root. Never create a workspace registry.
 
 - Write only to this repository's `.agents/skills/validate-<app>/`. Never write to shared or global skill directories.
 - Use stable lowercase alphanumeric app and feature slugs with single internal hyphens. Keep the full skill name under 64 characters.
@@ -78,3 +98,5 @@ policy:
 Verify both metadata blocks decode as intended with an existing YAML parser. If unavailable, report the gap without installing dependencies.
 
 Recheck names, metadata, link targets, path containment and commands against the repository. Report the local skill path, invocation, covered goals, checks actually run and remaining gaps.
+
+For batch, group results by repository and app. Include totals for created, updated, unchanged, skipped and blocked apps, with reasons for skips or blockers. Flag partial writes and unscanned areas.

@@ -30,7 +30,7 @@ agreeing on a fix, try `$overnight Implement and validate the agreed pagination 
 | [`$attack`](attack/SKILL.md) | Implement an agreed change, review it independently and run unit tests. Leave browser checks to validation. |
 | [`$validate`](validate/SKILL.md) | Check branch attribution and behavior with tests, Playwright and manual browser checks. May edit tests, never application code. |
 | [`$overnight`](overnight/SKILL.md) | Run attack and validation unattended, with at most one correction and revalidation round. |
-| [`$create-validation-skill`](create-validation-skill/SKILL.md) | Generate or refresh app-specific validation instructions and feature maps. |
+| [`$create-validation-skill`](create-validation-skill/SKILL.md) | Preview apps or generate validation guides and feature maps for one or more apps. |
 | [`$grill-me`](third-party-skills/grill-me/SKILL.md) | Refine a plan in chat. |
 | [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) | Refine a plan and record terminology and decisions in the project. |
 | [`$grilling`](third-party-skills/grilling/SKILL.md) | Run the interview and spec approval workflow shared by both grilling skills. |
@@ -38,16 +38,36 @@ agreeing on a fix, try `$overnight Implement and validate the agreed pagination 
 
 ## Project validation
 
-**`$validate` works without setup.** To teach it a recurring workflow, open the
-app repository in Codex and run a prompt like this.
+**`$validate` works without setup.** To teach it recurring workflows, use
+`$create-validation-skill`. It targets **one app by default**.
 
 ```text
 $create-validation-skill Map pagination and empty results in the search app.
 ```
 
-Review and version the generated `.agents/skills/validate-<app>/` directory
-with the app. It contains `SKILL.md`, `agents/openai.yaml` and `features/*.md`
-maps. Rerun the generator for affected workflows when they change.
+For a workspace, choose one of these prompts.
+
+**Discovery only** lists apps, proposed paths and skipped or blocked targets
+without writing files or running apps.
+
+```text
+$create-validation-skill Preview all apps under ~/projects. Don't write anything.
+```
+
+**Batch** starts with a numbered list and asks which apps to include before
+writing anything. Reply with numbers (`1, 3`), app names, `all`, `new only`
+or `cancel`. You can also select directly from a recent discovery preview.
+
+```text
+$create-validation-skill Create validation skills for all apps under ~/projectsplus.
+```
+
+Only selected apps get guides. The summary lists results and blockers per app.
+
+Review and version each `.agents/skills/validate-<app>/` directory at the
+owning repository root. A monorepo can have several. Each contains `SKILL.md`,
+`agents/openai.yaml` and `features/*.md` maps. Rerun for affected workflows
+when they change.
 
 `$validate` (including inside `$overnight`) uses the matching guide and relevant
 maps automatically. It checks them against current requirements and code,
