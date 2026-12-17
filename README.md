@@ -31,10 +31,20 @@ agreeing on a fix, try `$overnight Implement and validate the agreed pagination 
 | [`$validate`](validate/SKILL.md) | Check branch attribution and behavior with tests, Playwright and manual browser checks. May edit tests, never application code. |
 | [`$overnight`](overnight/SKILL.md) | Run attack and validation unattended, with at most one correction and revalidation round. |
 | [`$create-validation-skill`](create-validation-skill/SKILL.md) | Preview apps or generate validation guides and feature maps for one or more apps. |
+| [`$correct`](third-party-skills/correct/SKILL.md) | Investigate repeated corrections or ineffective instructions and propose prevention. Starts read-only. |
 | [`$grill-me`](third-party-skills/grill-me/SKILL.md) | Refine a plan in chat. |
 | [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) | Refine a plan and record terminology and decisions in the project. |
 | [`$grilling`](third-party-skills/grilling/SKILL.md) | Run the interview and spec approval workflow shared by both grilling skills. |
 | [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Clarify vocabulary and maintain glossaries and decision records. |
+
+Invoke `$correct` explicitly for a specific correction, a history review or an
+instruction audit. It asks before changing anything.
+
+```text
+$correct We keep adding retries when the server isn't ready. How can we prevent that?
+$correct Review this project's last five available Codex chats for recurring mistakes.
+$correct Check whether our review instructions conflict or duplicate each other.
+```
 
 ## Project validation
 
@@ -91,7 +101,7 @@ Git or deployment permissions.
 
 | Destination | What changes |
 | --- | --- |
-| `~/.agents/skills/` | Links all nine shared skills, including the four adapted planning skills. |
+| `~/.agents/skills/` | Links all ten shared skills, including five third-party adaptations. |
 | `~/.codex/agents/` | Installs the seven [role definitions](agents/) as regular TOML files. |
 | Global `AGENTS.md` or nonempty `AGENTS.override.md` | Appends one reference to the [working agreements](instructions/working-agreements.md) and [delegation policy](instructions/delegation.md). |
 | Global Git ignore file | Adds `.supercodex/handoffs/` once. Tracked files stay tracked. |
@@ -132,9 +142,15 @@ Project restrictions still apply. Check a match without executing Git.
 codex execpolicy check --rules rules/git.rules -- git push origin main
 ```
 
-## Planning skills and attribution
+## Third-party skills and attribution
 
-[Four local adaptations](third-party-skills/) of [Matt Pocock’s skills](https://github.com/mattpocock/skills),
+[`$correct`](third-party-skills/correct/SKILL.md) adapts
+[Lauren Tan’s (@poteto) pstack skill](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md),
+© 2026 Lauren Tan, under the [MIT license](third-party-skills/correct/LICENSE).
+Supercodex separates investigation from approved changes and leaves lint and CI
+setup to the project.
+
+The four planning adaptations of [Matt Pocock’s skills](https://github.com/mattpocock/skills),
 © 2026 Matt Pocock, retain the [MIT license](third-party-skills/LICENSE).
 They use sibling skills, explicit spec approval and project documentation paths.
 Edit them here. Compare with [upstream 61703f8](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills).

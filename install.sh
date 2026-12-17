@@ -2,7 +2,7 @@
 set -eu
 repo=$(cd "$(dirname "$0")" && pwd -L)
 codex_home=${CODEX_HOME:-"$HOME/.codex"}
-planning="$repo/third-party-skills"
+third_party="$repo/third-party-skills"
 git_rules=false
 linus=
 while (( $# )); do
@@ -36,13 +36,13 @@ if [[ -n "$linus" ]]; then
     [[ -f "$linus/docs/agents/working-agreements.md" ]] || fail "Unexpected Linus checkout: $linus"
 fi
 
-planning_skills=(domain-modeling grill-me grill-with-docs grilling)
-for file in LICENSE domain-modeling/ADR-FORMAT.md domain-modeling/GLOSSARY-FORMAT.md; do
-    [[ -s "$planning/$file" ]] || fail "Missing $planning/$file"
+third_party_skills=(correct domain-modeling grill-me grill-with-docs grilling)
+for file in LICENSE correct/LICENSE domain-modeling/ADR-FORMAT.md domain-modeling/GLOSSARY-FORMAT.md; do
+    [[ -s "$third_party/$file" ]] || fail "Missing $third_party/$file"
 done
-for name in "${planning_skills[@]}"; do
+for name in "${third_party_skills[@]}"; do
     for file in SKILL.md agents/openai.yaml; do
-        [[ -s "$planning/$name/$file" ]] || fail "Missing $planning/$name/$file"
+        [[ -s "$third_party/$name/$file" ]] || fail "Missing $third_party/$name/$file"
     done
 done
 
@@ -163,8 +163,8 @@ for phase in check install; do
         mv -f "$tmp_manifest" "$manifest"
         tmp_manifest=
     fi
-    for name in "${planning_skills[@]}"; do
-        link_item "$planning/$name" "$HOME/.agents/skills/$name"
+    for name in "${third_party_skills[@]}"; do
+        link_item "$third_party/$name" "$HOME/.agents/skills/$name"
     done
     if [[ -n "$linus" ]]; then link_item "$repo" "$linus/.agents/toolkit"; fi
     if "$git_rules"; then link_item "$repo/rules/git.rules" "$codex_home/rules/git.rules"; fi
