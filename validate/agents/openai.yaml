@@ -1,0 +1,6 @@
+interface:
+  display_name: "Validate"
+  short_description: "Validate changes, run tests and assess commit readiness"
+  default_prompt: "Use $validate to assess necessity and branch attribution, write and run unit and Playwright tests, manually test in a live browser, and report results without implementing fixes."
+policy:
+  allow_implicit_invocation: false

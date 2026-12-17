@@ -11,6 +11,8 @@ Default to read-only investigation. Respect the project's permissions. Inspectio
 
 ## Investigate
 
+Handle straightforward reports directly. For complex cases, select the matching `agent_type`. Use `debugger` for failure analysis, `behavior_validator` for disputed regressions, `architect` for proposed architectural changes, or `security_reviewer` for sensitive access or data exposure findings. Use `context_explorer` for unfamiliar code only when available and allowed by project search rules. If the relevant role is unavailable, investigate directly or give a generic agent the same bounded task. Apply the same read-only limits to every delegate.
+
 - Separate observed symptoms, expected behaviour, suspected causes and proposed remedies. Split claims when their verdicts could differ.
 - Recover relevant context from accessible threads, follow-ups, linked tickets and documentation. Anchor the investigation to affected IDs, time, environment and version where known.
 - Trace the shortest path that can settle the claim. Follow actual callers, inputs, guards, settings and downstream effects across repositories when relevant. Look for evidence that would disprove the explanation and consider plausible alternatives.

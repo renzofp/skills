@@ -1,0 +1,6 @@
+interface:
+  display_name: "Overnight"
+  short_description: "Implement, verify, fix and recheck unattended"
+  default_prompt: "Use $overnight to implement the agreed change, verify it and fix confirmed findings while I’m away."
+policy:
+  allow_implicit_invocation: false
