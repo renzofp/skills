@@ -33,7 +33,7 @@ Follow the [worktree policy](../instructions/worktrees.md) for baseline comparis
 
 - **Necessity** — Cite the requirement and observed behavior for each request. Distinguish defects from preferences and already satisfied requests.
 - **Attribution** — Check each issue, especially review findings, against the user-specified base or otherwise `develop` or `main`. Prefer reproducing the same case on both revisions. Otherwise trace the diff and relevant code. Separate tested results from inference. A touched line or failing branch test alone cannot establish cause. Mark insufficient evidence as unknown.
-- **Pre-existing issues** — If the branch aims to fix the issue, verify the original failure is resolved. Otherwise flag it as pre-existing and out of scope, stop work on that finding and continue independent checks.
+- **Pre-existing issues** — If the branch explicitly aims to fix an existing issue, verify its resolution. Otherwise, flag it briefly as pre-existing and out of scope. Never recommend fixing it, investigate it further, or count it against commit or merge readiness. Only recommend fixes for defects introduced or worsened by the branch.
 
 ## Validate
 
