@@ -7,22 +7,23 @@ description: Create or refresh an app-specific validation skill and linked featu
 
 ## Identify the target
 
-Follow the active project's instructions and permissions. Resolve the real repository root from the workspace and identify the app from the request, manifests and existing skills. Ask if multiple targets remain plausible.
+Follow project instructions and permissions. Resolve the real repository root. Identify the app from the request, manifests and existing skills. Ask if ambiguous.
 
-Write only under `.agents/skills/validate-<app>/` in that repository. Never write to the shared skill library or a global skills directory. Use stable lowercase alphanumeric slugs with single internal hyphens for app and feature names. Keep the full skill name under 64 characters.
-
-Before reading existing output or writing, check each path component including the final file. Reject traversal and any symlink in the output path below the real repository root, including dangling links. Stop on an unrelated name collision. Read existing files first and patch only evidence-backed changes. Preserve manual edits, unrelated maps and metadata. Flag unresolved conflicts without overwriting them.
+- Write only to this repository's `.agents/skills/validate-<app>/`. Never write to shared or global skill directories.
+- Use stable lowercase alphanumeric app and feature slugs with single internal hyphens. Keep the full skill name under 64 characters.
+- Before reading or writing output, reject traversal and check every component below the real root through the final file. Reject all symlinks, including dangling links. Stop on unrelated name collisions.
+- Read existing files first. Patch only evidence-backed changes. Preserve manual edits, unrelated maps and metadata. Report unresolved conflicts without overwriting them.
 
 ## Investigate
 
-- Trace documented setup through actual task definitions, entry points, runtime configuration, fixtures and focused tests. Identify the working directory, dependencies, safe local mode, readiness signal and available interaction tools.
-- Start with requested workflows. Otherwise select a small set of central user goals from navigation, routes or public commands. Trace each through its implementation to an observable result. Group by user intent across layers.
-- Cite repository-relative paths and relevant symbols. Label source-derived instructions separately from observed results. Mark unknowns with the missing evidence. Never guess commands, ports, accounts or expected outcomes. Use variable names and synthetic examples only. Keep secrets, private data and machine-specific paths out of all output.
-- Optionally smoke-check a documented local path when authorized and isolated. Inspect side effects first, bound the wait, and clean up only resources you created. Skip unsafe or unavailable checks. Generation grants no permission to install, migrate, contact external services or mutate shared data.
+- Verify setup against task definitions, entry points, runtime configuration, fixtures and focused tests. Identify the working directory, dependencies, safe local mode, readiness signal and interaction tools.
+- Trace requested workflows through implementation to observable results. If none are specified, pick a few central user goals from navigation, routes or public commands. Group by goal across layers.
+- Cite repository-relative paths and symbols. Separate source-derived instructions from observations. Identify missing evidence. Never guess commands, ports, accounts or outcomes. Use variable names and synthetic examples only. Exclude secrets, private data and machine-specific paths.
+- You may smoke-check a documented local path only when safe, available, authorized and isolated. Inspect side effects first, bound the wait and clean up only resources you created. Generation grants no permission to install, migrate, contact external services or mutate shared data.
 
 ## Write the local skill
 
-Use this outline for `SKILL.md`. Replace prompts with concrete project details. Keep shared procedures here and load only the relevant maps on demand.
+Fill in `SKILL.md` with project details. Keep common procedures here and load relevant maps on demand.
 
 ```markdown
 ---
@@ -74,6 +75,6 @@ policy:
   allow_implicit_invocation: false
 ```
 
-Use an existing YAML parser to verify the generated `SKILL.md` frontmatter and `agents/openai.yaml` decode to the intended values. If none is available, report the gap without installing dependencies.
+Verify both metadata blocks decode as intended with an existing YAML parser. If unavailable, report the gap without installing dependencies.
 
 Recheck names, metadata, link targets, path containment and commands against the repository. Report the local skill path, invocation, covered goals, checks actually run and remaining gaps.

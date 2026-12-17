@@ -1,9 +1,12 @@
-# Maintaining this skills library
+# Maintaining Supercodex
 
-These instructions apply when editing this repository. Put instructions that other projects need in the relevant skill's `SKILL.md`.
-
-- Keep original skills in `<name>/SKILL.md` and adapted skills in `third-party-skills/<name>/SKILL.md`. Preserve upstream attribution and licensing. Match the frontmatter name to the folder and describe when to use the skill.
-- Keep `agents/openai.yaml` consistent with the skill's name, behavior and invocation policy. Preserve explicit invocation unless asked to change it.
-- Use relative paths for bundled resources. Avoid machine-specific paths and document any required tools or dependencies.
-- Respect the consuming project's instructions and permissions. Keep each skill focused and independently usable.
-- Update the [README](README.md) catalog, examples and installation instructions when adding, renaming or removing skills.
+- Keep shared policy in [instructions/](instructions/), role settings in
+  [agents/](agents/) and workflow steps in each skill's `SKILL.md`.
+- Use `<name>/` for original skills and `third-party-skills/<name>/` for
+  adaptations. Preserve upstream credit and licensing.
+- Match the frontmatter name to the folder. Describe when to invoke the skill.
+  Keep `agents/openai.yaml` consistent and preserve invocation policy unless asked.
+- Respect the target project's permissions. Use relative resource links, document
+  dependencies and keep standalone workflows usable without optional integrations.
+- When adding, renaming or removing skills, update the [catalog, examples and
+  installation instructions](README.md).

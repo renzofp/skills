@@ -3,30 +3,31 @@ name: attack
 description: Implement the agreed change, use frontend or backend specialists and independent correctness and scope reviews, run unit tests, and report commit readiness. Invoke explicitly after agreeing on a solution.
 ---
 
-Use the agreed scope and constraints from this conversation. If the target is genuinely ambiguous, clarify it before editing.
+# Attack
 
-## Review
-- Check if the ask is genuinely necessary and if it's a fix request from code review, that it was introduced by this branch. If the issue is present in develop and fixing that is not the whole point of this branch, say so and abort implementing further.
+Implement the agreed solution within the conversation and repository constraints. Clarify an ambiguous target before editing. Never commit, push or deploy.
+
+## Check scope
+
+Confirm the change is necessary. For a code review fix, check whether this branch introduced the issue. If it already exists on `develop` and fixing it is outside the branch's purpose, explain why and stop implementation.
+
+Do not write, run or delegate browser tests. List any needed browser checks in the report. `$validate` is an optional follow-up.
 
 ## Coordinate
 
-Do not write, run or delegate browser tests during `$attack`. Report any browser checks needed separately. `$validate` is an optional follow-up.
-
-- Stay responsible for scope, integration and verification. For each assignment below, pass the named role as `agent_type` with `fork_turns="none"`. Start a new instance for each phase. Give each only the original issue, acceptance criteria, relevant files or references, constraints and a bounded assignment.
-- Assign disjoint ownership for parallel edits. For an indivisible change, choose the specialist responsible for the main behavior. Preserve unrelated changes and respect repository and user restrictions.
-- Only if a named role is unavailable, use a fresh generic agent with the same assignment and constraints and report the substitution. Keep reviews independent and read-only. If delegation is unavailable, implement directly, perform separate self-review passes and report the lack of independent review.
-- Monitor workers. Interrupt scope drift and retry loops. Require new evidence or a changed approach before retrying. If blocked, report the specific obstacle and continue independent work.
+- Own scope, integration and verification. For each assignment, start a fresh agent with the named `agent_type` and `fork_turns="none"`. Provide only the issue, acceptance criteria, relevant files or references, constraints and bounded task.
+- Parallelize only disjoint edits. Give an indivisible change to the specialist responsible for its main behavior. Preserve unrelated work.
+- Substitute a fresh generic agent only for an unavailable role. Keep the same task and limits and report the substitution. If delegation is unavailable, implement directly, perform separate self-reviews and disclose the lack of independent review.
+- Monitor workers and interrupt scope drift or retry loops. Retry only with new evidence or a changed approach. Report specific blockers and continue independent work.
 
 ## Implement and review
 
-1. Delegate the smallest complete fix to `frontend` for UI work or `backend` for logic, APIs and persistence. Reuse existing patterns and avoid unrelated cleanup, speculative abstractions and unnecessary dependencies. Include focused unit regression tests where warranted.
-2. After integration, independently assign `behavior_validator` to check the fix and regressions, and `change_auditor` to identify unnecessary scope or complexity. Add `security_reviewer` for security-sensitive changes. Give each the original requirements and actual changes without the implementers' conclusions.
-3. Check findings against the code. Assign justified corrections to a fresh `frontend` or `backend` agent within scope, then recheck affected behavior. Avoid cosmetic churn and open-ended review cycles.
+1. Assign UI work to `frontend` and logic, APIs and persistence to `backend`. Request the smallest complete fix using existing patterns and focused unit regression tests where warranted. Avoid unrelated cleanup, speculative abstractions and unnecessary dependencies.
+2. Integrate the changes. Assign independent, read-only reviews to `behavior_validator` for correctness and regressions and `change_auditor` for scope and complexity. Add `security_reviewer` for sensitive changes. Supply the original requirements and actual changes without the implementers' conclusions.
+3. Verify findings against the code. Assign justified, in-scope corrections to a fresh `frontend` or `backend` agent and recheck affected behavior. Avoid cosmetic churn and open-ended review cycles.
 
-## Validate and report
+## Verify and report
 
-- Run the relevant unit tests on the final changes. Report actual results and distinguish known pre-existing failures from unverified causes.
-- If browser verification is relevant, list the workflows and expected outcomes still to check. Account for that gap when assessing commit readiness.
-- Summarize changes, review findings and resolutions, test results, remaining risks and commit readiness. If ready, suggest a short commit message per affected repository.
-- Include a list of the files changed and how many lines of code were added/deleted on each.
-- Do not commit, push or deploy.
+- Run relevant unit tests on the final changes. Report results and distinguish confirmed pre-existing failures from unknown causes.
+- Summarize changes, review findings, resolutions and remaining risks. List each changed file with lines added and deleted.
+- List outstanding browser workflows and expected outcomes. Factor these gaps into commit readiness. If ready, suggest a short commit message per affected repository.

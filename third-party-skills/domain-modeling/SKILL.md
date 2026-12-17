@@ -43,11 +43,10 @@ points to where each one lives:
 │       └── docs/adr/
 ```
 
-Create files lazily, using the active project's established documentation destinations.
-Where the project has no existing destination or conflicting rule, create `GLOSSARY.md`
-when the first term is resolved and `docs/adr/` when the first ADR is needed. An
-existing decision register remains authoritative; link rather than duplicate its
-decisions.
+Follow project rules and existing documentation paths. Link to decisions in the
+authoritative register. Where permitted and no destination exists, create
+`GLOSSARY.md` when the first term is resolved and `docs/adr/` when the first ADR
+is needed.
 
 ## During the session
 
@@ -64,9 +63,8 @@ saying 'account': do you mean the Customer or the User? Those are different thin
 
 ### Discuss concrete scenarios
 
-When domain relationships are being discussed, stress-test them with specific scenarios.
-Invent scenarios that probe edge cases and force the user to be precise about the
-boundaries between concepts.
+Test domain relationships with concrete edge cases that clarify the boundaries
+between concepts.
 
 ### Cross-reference with code
 
@@ -81,11 +79,8 @@ cancellation is possible. Which is right?"
 
 ### Update GLOSSARY.md inline
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture
-them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
-
-Keep implementation details, specs, scratch notes, and implementation decisions out of
-`GLOSSARY.md`.
+Record each term as soon as it is resolved using [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+Keep implementation details and decisions, specs and scratch notes out of the glossary.
 
 ### Offer ADRs sparingly
 

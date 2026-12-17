@@ -1,51 +1,54 @@
 # Delegation
 
-The skills toolkit owns the [role definitions](../agents/).
-When delegating, pass the named role as `agent_type` to `spawn_agent`. A task
-name alone does not select the role. For fresh assignments use `fork_turns="none"`.
-Use a generic agent only when the requested role is unavailable and delegation
-is permitted. Preserve the same scope and permissions and report the substitution.
+The coordinator owns clarification, planning, assignments, integration and user
+communication. Explain why delegation helps. Keep coupled changes together and
+parallelize only independent work with disjoint file ownership.
 
-- Use `architect` for cross-cutting design and `debugger` for failure diagnosis.
-- Assign UI work to `frontend` and business logic, APIs and persistence to `backend`.
-- For substantive changes, use a fresh `behavior_validator` for regressions and
-  criteria. Add an independent `change_auditor` for scope, complexity and cost
-  when warranted. Use `security_reviewer` for sensitive trust or access changes.
-  Give reviewers the request and evidence without steering them to a conclusion.
+## Choose roles
 
-The coordinator owns clarification, planning, task separation, integration, and user
-communication. Assign bounded investigation and implementation to appropriate
-specialists. Keep coupled changes together; parallelize only independent tasks with
-non-overlapping write ownership. Use independent review for substantive implementation,
-not trivial edits. Do not launch every role by default.
+Pass the [role name](../agents/) as `agent_type` to `spawn_agent`. A task name
+alone does not select a role. Use `fork_turns="none"` for fresh assignments.
+Role files set model and reasoning overrides. Agents inherit parent permissions.
 
-The coordinator monitors progress and scope. Redirect retry loops, stalled approaches,
-and unnecessary rabbit holes. Retry failed actions only with new evidence or a changed
-approach; stop unproductive work and retain useful findings.
+| Task | Role |
+| --- | --- |
+| Cross-cutting design | `architect` |
+| Failure diagnosis | `debugger` |
+| UI changes | `frontend` |
+| Business logic, APIs and persistence | `backend` |
+| Requirements and regression review | `behavior_validator` |
+| Scope, complexity, workarounds and cost | `change_auditor` |
+| Sensitive access or trust changes | `security_reviewer` |
 
-If delegation is unavailable or restricted, report the limitation and proceed within the
-authorized scope when feasible.
+Use only relevant roles. For substantive implementation, use a fresh independent
+`behavior_validator`. Add an independent scope review when warranted or required
+by the skill. Use `security_reviewer` for all sensitive trust or access changes.
+Trivial edits need no separate review.
 
-Give every delegate the assigned checkout path. Subagents must never create or
-remove [worktrees](worktrees.md), including during cleanup.
-Include the [code comment rule](working-agreements.md#code-comments) in every
-assignment that permits edits, including fresh and fallback agents.
-Give agents their task, file ownership, references, dependencies/interfaces, authorized
-checks, expected output, and any approved spec or acceptance criteria. Pass bounded
-context; ordinary tasks need no interview or separate spec. Explain why delegation
-helps, continue useful work, and integrate results before reporting completion.
-Delegation grants no additional scope or permissions. Subagents must not delegate
-further.
+If a role is unavailable, substitute a generic agent only when delegation is
+permitted. Preserve scope and report substitutions. If delegation is restricted,
+state the limitation and proceed directly where authorized.
 
-Reviewers compare any approved criteria against the diff, relevant source, and check
-evidence, not just the author's summary. Report actionable findings and satisfied,
-missing, deviated, or unverified criteria. The coordinator integrates findings and takes
-material business or scope decisions to the user. Re-review affected areas
-proportionately.
+## Assign and supervise
 
-For substantial implementations, close with a concise human review guide in chat or an
-authorized existing PR description. Use handoff evidence to cover affected flows,
-invariants, permissions, risk, criteria mapped to code/checks, deviations, unresolved
-findings, validation limits, and review order. Small tasks need no separate report.
+- Give each agent the checkout, task, file ownership, references, interfaces,
+  dependencies, approved criteria, permitted checks and expected output.
+  Ordinary tasks need no separate interview or spec.
+- Include the [comment ban](working-agreements.md#code-comments) in every editing
+  assignment, including fresh and fallback agents. Delegates cannot expand scope,
+  delegate further, or create or remove [worktrees](worktrees.md).
+- Continue independent work while monitoring progress. Redirect drift and stalls.
+  Retry only with new evidence or a changed approach. Stop unproductive work
+  and keep useful findings.
 
-Subagents inherit the parent permissions. Role files own model and reasoning overrides.
+## Review and integrate
+
+Give reviewers the original request and evidence without the author's conclusions.
+Compare criteria with the diff, source and checks. Report actionable findings and
+mark criteria satisfied, missing, deviated or unverified. Integrate the results,
+escalate material decisions and recheck affected areas before closing.
+
+For substantial implementations, give a concise review guide in chat or an
+authorized existing PR description. Use handoff evidence to prioritize review
+by flow, invariants, permissions and risk. Map criteria to code and checks,
+including deviations, unresolved findings and validation limits.

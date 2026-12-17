@@ -1,82 +1,68 @@
 # Working agreements
 
-Apply these defaults alongside the active project's instructions. Respect project
-restrictions and explicit user directions. Reading shared files does not change the
-active project or authorize edits elsewhere.
+Follow explicit user directions and the active project's restrictions. Shared
+files grant no extra permissions and do not change the active project.
 
-- Make the smallest change that solves the request. Prefer existing local patterns over
-  unrelated cleanup, modernization, or new abstractions.
-- Stay in the current checkout by default. Follow the [worktree policy](worktrees.md).
-  Never create or remove a worktree without the user's explicit approval for that action.
+- Make the smallest complete change. Reuse local patterns and preserve unrelated work.
+- Stay in the current checkout. [Worktree creation and removal](worktrees.md)
+  each require explicit user approval.
+- Add dependencies, change the environment or access external systems only when
+  the request requires it.
 
 ## Code comments
 
-The main agent and all subagents must never add or rewrite code comments, including
-inline comments, block comments, documentation comments, TODOs and commented-out
-code. This applies to tests, scripts and configuration too. Preserve existing comments
-on retained code. Use clear names and structure, and explain decisions in chat.
-Check the final changes for comments introduced by any agent.
+No agent may add or rewrite comments in code, tests, scripts or configuration.
+This includes inline, block and documentation comments, TODOs and commented-out
+code. Preserve existing comments on retained code. Use clear names and structure,
+explain decisions in chat and check the final changes for new comments.
 
 ## Tests and checks
 
-- Validate in proportion to the change and respect the user's requested scope. Avoid
-  full-suite or repeated checks without a concrete reason.
-- Add tests only when requested or needed to protect a meaningful regression or
-  nontrivial behavior. Exercise actual code through existing interfaces; do not
-  duplicate implementation logic in tests.
-- Fix failures caused by the requested change without weakening assertions or intended
-  behavior. Report unrelated failures; do not expand into environment repair.
+- Match checks to scope. Run full suites or repeat checks only for a concrete reason.
+- Add tests when requested or needed for meaningful regressions or nontrivial
+  behavior. Exercise actual interfaces without duplicating implementation logic.
+- When fixes are authorized, correct failures introduced by the change without
+  weakening assertions or behavior. Report unrelated failures and leave
+  environment repair out of scope.
 
 ## Scope and reporting
 
-- Preserve unrelated work.
-- Do not add dependencies, change environment configuration, or access external systems
-  unless the request requires it.
-- Document only material behavior, setup, or policy changes and resumable unfinished
-  work. Prefer short updates to existing documents; avoid exhaustive writeups and
-  unnecessary specs, reports, or handoffs.
-- Follow [delegation guidance](delegation.md) for substantive work. Handle brief
-  factual answers, trivial wording changes and obvious isolated edits directly.
-- Report what changed and the exact checks run. If a check could not run, state the
-  reason instead of claiming success.
+- Handle simple questions and obvious edits directly. Follow the
+  [delegation policy](delegation.md) for substantive work.
+- Document material changes to behavior, setup or policy and work that needs
+  resuming. Prefer short updates to existing documents.
+- Report changes, exact checks and results. Explain any checks that could not run.
 
 ## Living handoffs
 
-Use one handoff for every `$overnight` run and for substantial tasks where losing
-context would mean repeating work. Skip it for small fixes and routine checks
-outside `$overnight`.
+Use one handoff per `$overnight` run or substantial task where losing context
+would mean repeating work. Skip routine checks and small fixes outside `$overnight`.
 
-- The coordinator alone maintains the handoff. At the start, reuse the project's
-  existing task handoff or progress entry. Otherwise use
-  `.supercodex/handoffs/<task-id>.md` in the active project, with a distinct ID
-  per task. Never create a separate log for each phase or agent.
-- On resume, read the handoff and check it against current instructions, files
-  and evidence before continuing. A checkpoint grants no new permissions.
-- Record the goal and constraints up front. Refresh the same entry after meaningful
-  milestones, when blocked, and before pausing or finishing. Replace stale state
-  with current status, completed work, checks and gaps, blockers and the next
-  authorized action. Link existing specs and decisions. Omit step-by-step history.
-- Mark finished work complete. Include the handoff location in the final report.
-  Respect write restrictions. If no file update is permitted, give the checkpoint
-  in chat and say it was not saved.
+- Only the coordinator updates the handoff. Reuse the project's task or progress
+  entry, otherwise use `.supercodex/handoffs/<task-id>.md` with a unique task ID.
+- Start with the goal and constraints. Update after milestones, when blocked and
+  before pausing or finishing. Replace stale details with current status, work
+  done, checks and gaps, blockers and the next authorized action. Link specs
+  and decisions. Skip the running log.
+- On resume, compare the handoff with current instructions, files and evidence.
+  It grants no new permissions.
+- Mark completed work and report the path. If writing is prohibited, give the
+  checkpoint in chat and say it was not saved.
 
 ## User input during implementation
 
-- For substantial work, show the first meaningful implementation slice and ask for
-  feedback before extending the approach. Invite input while changes are cheap, rather
-  than waiting for final review.
-- Ask about newly discovered choices affecting behavior, business rules, architecture,
-  database design, scope, or significant rework. Give options and a recommendation.
-  Pause affected work for the user's decision; continue independent authorized work.
-  Subagents route these choices through the coordinator.
-- Batch questions at natural checkpoints; proceed with routine work and minor reversible
-  details. Keep feedback nonblocking unless a material decision is required, stating
-  your working assumption. Silence is not approval for required decisions. Reopen
-  settled decisions only with new evidence.
+- For substantial interactive work, show the first meaningful change and invite
+  feedback before expanding it. State assumptions and continue on routine,
+  reversible details.
+- Ask before material changes to behavior, business rules, architecture, database
+  design or scope, or choices that risk significant rework. Group questions,
+  give options and recommend one. Subagents route decisions to the coordinator.
+- Pause only affected work and continue independent authorized tasks. Silence
+  never grants approval. Reopen settled decisions only with new evidence.
+  In unattended runs, defer unresolved decisions as [specified](../overnight/SKILL.md).
 
 ## Project documentation
 
-Resolve project source and documentation paths against the active project root,
-including GLOSSARY.md, GLOSSARY-MAP.md, specs, decisions, and handoffs. Resolve skill
-dependencies and format references against the shared skill directory. Keep project
-knowledge in its existing authoritative locations.
+Resolve source, glossaries, specs, decisions and handoffs from the active project
+root. Keep each in its authoritative location. Resolve skill dependencies and
+format references relative to the skill itself.

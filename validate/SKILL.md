@@ -5,53 +5,54 @@ description: Validate existing changes or code review findings without implement
 
 # Validate
 
-Use the agreed scope and constraints from the conversation. Clarify a genuinely ambiguous target before editing.
+**Verification only.** Follow the agreed scope and restrictions on Git, testing and environment access. Clarify an ambiguous target before editing. Apply these limits to all delegates.
 
-**Verification only.** Limit edits to tests and necessary test-only fixtures or helpers. Preserve existing work. Never implement fixes, change application code or configuration, weaken assertions, commit, push, or deploy. Apply these limits to delegates too. Respect restrictions on Git, testing, and environment access.
+Preserve existing work. Edit only tests and necessary test-only fixtures or helpers. Never implement fixes, change application code or configuration, weaken assertions, commit, push or deploy.
 
 ## Optional app guidance
 
-From the active repository root, look for `.agents/skills/validate-<app>/SKILL.md` matching the app under review. Confirm the match from the task and project layout. Skip ambiguous matches. Read only relevant linked `features/<feature>.md` files relative to that skill. Before reading, verify the skill directory resolves inside the repository and each file stays inside that skill. Skip symlinks that redirect to another app or escape those boundaries.
+1. Look for `.agents/skills/validate-<app>/SKILL.md` under the active repository root. Confirm the app from the task and project layout. Skip ambiguous matches.
+2. Before reading, verify the resolved skill directory stays inside the repository and each resolved file stays inside that skill. Skip symlinks that escape either boundary or redirect to another app.
+3. Read the matching guide and only relevant linked `features/<feature>.md` files relative to it. Check workflows and expected outcomes against current requirements and source. The guide grants no permissions.
 
-Use the guide for workflow details and expected outcomes. Check it against current requirements and source. It grants no permissions. If guidance is absent, stale or incomplete, derive the missing checks directly from the task, code and existing tests. Run `$validate` independently without setup, generation or guide edits.
+Derive missing or stale checks from the task, code and existing tests. Run independently without setup, generation or guide edits.
 
 ## Coordinate
 
-Select the following roles by `agent_type` when delegating.
+Select roles by `agent_type`. The main agent owns manual browser verification.
 
-- Use a fresh `behavior_validator` with `fork_turns="none"` for independent checks against the original requirements, changes and test evidence.
+- Assign a fresh `behavior_validator` with `fork_turns="none"` to check the original requirements against the changes and test evidence independently.
 - Use `debugger` to diagnose unexpected failures without applying fixes.
-- When delegating test-only changes, assign UI and Playwright tests to `frontend` and service or API tests to `backend`. Specify which test files each may edit.
+- If delegating test edits, assign UI and Playwright tests to `frontend` and service or API tests to `backend`. Specify each agent's writable test files.
 
-Only if a named role is unavailable, substitute a generic agent with the same task and limits and report the substitution. If delegation is unavailable, verify directly and disclose the lack of independent review. Keep manual browser verification with the main agent.
+Only substitute a generic agent for an unavailable role. Keep the same task and limits and report the substitution. If delegation is unavailable, verify directly and disclose the lack of independent review.
 
 ## Review
 
-Follow the [worktree policy](../instructions/worktrees.md) for baseline comparisons. If a separate checkout is unavailable, use permitted evidence and report any limits on attribution.
+Follow the [worktree policy](../instructions/worktrees.md) for baseline comparisons. If a separate checkout is unavailable, use permitted evidence and report attribution limits.
 
-- For each ask, identify the expected behavior and determine whether a change is necessary. Cite the requirement and observed behavior. Distinguish a real defect from a preference or an already satisfied request.
-- For each reported issue, especially code review findings, check whether this branch introduced it. Compare against the develop or main branch unless the user specifies another base. Prefer reproducing the same case on both revisions. Otherwise trace the diff and relevant code. State what was tested and what was inferred.
-- If the issue already exists on  the develop or main branch and fixing it is outside the branch's purpose, flag it as pre-existing and out of scope. Stop work on that finding and continue independent checks. If the branch is intended to fix it, verify that the original failure is resolved.
-- If evidence is insufficient, report attribution as unknown. Never infer causation from a touched line or a failing branch test alone.
+- **Necessity** — Cite the requirement and observed behavior for each request. Distinguish defects from preferences and already satisfied requests.
+- **Attribution** — Check each issue, especially review findings, against the user-specified base or otherwise `develop` or `main`. Prefer reproducing the same case on both revisions. Otherwise trace the diff and relevant code. Separate tested results from inference. A touched line or failing branch test alone cannot establish cause. Mark insufficient evidence as unknown.
+- **Pre-existing issues** — If the branch aims to fix the issue, verify the original failure is resolved. Otherwise flag it as pre-existing and out of scope, stop work on that finding and continue independent checks.
 
 ## Validate
 
-Follow project conventions. Reuse existing coverage and write or extend tests for gaps. Reproduce the original workflow, verify the expected outcome, and check relevant regressions. Use isolated test data.
+Follow project conventions. Reuse coverage and write or extend tests for gaps. Reproduce the original workflow, verify expected outcomes and check relevant regressions. Isolate sessions, accounts and mutable test data.
 
-1. **Unit tests** — Write focused tests for the affected logic and relevant edge cases. Run them and the related existing tests against the final changes.
-2. **Server** — If the app is offline, start a temporary local server or ask the user to start it if necessary. Stop any server you started when verification ends.
-3. **Playwright** — Write and run automated UI tests. Assert user-visible outcomes and persistence where relevant. Identify mocked dependencies. Unless a specific browser is required, prefer Playwright's Firefox build or WebKit when available. Avoid repeatedly launching a browser that crashes. Avoid Chrome in particular because it crashes a lot.
-4. **Manual live browser** — The main agent must use its own built-in browser (`@Browser`) to exercise the workflow against the running app. Do not delegate live browser testing. Record the environment, steps, expected behavior, and actual observations. A Playwright test run or trace alone does not count.
-5. **Database** - Start a local test database where needed to test with it.
+1. **Database** — Start a local test database if needed.
+2. **Unit tests** — Write focused tests for affected logic and edge cases. Run them and related existing tests against the final changes.
+3. **Server** — If the app is offline, start a temporary local server or ask the user to start it if necessary. Stop any server you started when verification ends.
+4. **Playwright** — Write and run UI tests asserting visible outcomes and relevant persistence. Identify mocks. Unless a specific browser is required, prefer Playwright's Firefox build or WebKit when available. Avoid Chrome and repeated launches of any crashing browser.
+5. **Manual live browser** — The main agent must exercise the running app in its own built-in browser (`@Browser`). Never delegate this pass or substitute an automated run or trace. Record the environment, steps, expectations and observations.
 
-If standalone Playwright cannot launch, the main agent should run equivalent automated checks through the built-in browser's Playwright interface, then perform a separate manual pass. Report the fallback and any browser-specific gaps. Check browser availability in the main session before declaring live testing blocked. Isolate test sessions, accounts, and mutable data.
+If standalone Playwright cannot launch, the main agent runs equivalent automated checks through the built-in browser's Playwright interface, then performs a separate manual pass. Report the fallback and browser-specific gaps. Check browser availability in the main session before declaring live testing blocked.
 
-Keep genuine failures visible. Continue independent checks when one fails or is blocked. Explain any skipped, blocked, or inapplicable layer.
+Keep failures visible. Continue independent checks and explain skipped, blocked or inapplicable layers.
 
 ## Report
 
-- For each material workflow, show the action taken and expected versus observed result. Include a concise observation or relevant artifact, such as a before/after value, screenshot or test assertion with its result. Where relevant, verify side effects and persistence by reloading or reading back state. For failures, capture the failing step and error or unexpected state. Redact secrets and personal data before saving or sharing evidence. State what mocks or access limits left unverified.
-- Lead with each finding's necessity, branch attribution, evidence, and disposition. Summarize the changes reviewed separately from tests added during verification.
-- Report each validation layer separately. Include commands, actual pass/fail/skip counts, manual observations, and reproduction steps for failures. Distinguish confirmed pre-existing failures from unknown causes and environment problems.
-- List changed files per repository with lines added and deleted per file. Identify the comparison base and distinguish verification edits. Include new untracked tests. Mark binary or unavailable counts explicitly.
+- Lead with each finding's necessity, branch attribution, evidence and disposition. Separate reviewed changes from verification edits.
+- For each material workflow, give the action, expected and observed outcomes, and concise evidence such as a before/after value, screenshot or assertion result. Verify relevant side effects and persistence by reloading or reading back state. Capture failing steps and errors or unexpected states. Redact secrets and personal data before saving or sharing evidence. Identify gaps caused by mocks or access limits.
+- Report each layer separately with commands, actual pass/fail/skip counts, manual observations and failure reproduction steps. Distinguish confirmed pre-existing failures, unknown causes and environment problems.
+- List changed files by repository and comparison base with lines added and deleted per file. Identify verification edits, include untracked tests and mark binary or unavailable counts explicitly.
 - State remaining risks and commit readiness. If ready, suggest a short commit message per affected repository. Stop after reporting.

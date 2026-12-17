@@ -85,6 +85,41 @@ if [[ -f "$guide" ]] && grep -Fq 'Read and apply the Supercodex working agreemen
     fail "Update the existing Supercodex reference in $guide before reinstalling."
 fi
 
+agent_dir="$codex_home/agents"
+manifest="$codex_home/.supercodex-agents"
+if [[ -L "$agent_dir" || ( -e "$agent_dir" && ! -d "$agent_dir" ) || "$agent_dir" -ef "$repo/agents" ]]; then
+    fail "Expected a separate directory for installed agents: $agent_dir"
+fi
+if [[ -L "$manifest" || ( -e "$manifest" && ! -f "$manifest" ) ]]; then
+    fail "Review $manifest before installing."
+fi
+
+install_agent() {
+    local src="$1" name="${1##*/}" dst="$agent_dir/${1##*/}" hash installed
+    [[ -s "$src" && -f "$src" ]] || fail "Missing or empty role: $src"
+    hash=$(git -C / hash-object --stdin < "$src")
+    if [[ -L "$dst" ]]; then
+        [[ "$dst" -ef "$src" ]] || fail "Unrelated agent link needs review: $dst"
+    elif [[ -e "$dst" ]]; then
+        [[ -f "$dst" ]] || fail "Expected a regular file: $dst"
+        installed=$(git -C / hash-object --stdin < "$dst")
+        if [[ "$installed" != "$hash" ]]; then
+            [[ -f "$manifest" ]] && grep -Fxq "$installed $name" "$manifest" ||
+                fail "Local agent differs from Supercodex. Review $dst against $src before reinstalling."
+        fi
+    fi
+    if [[ "$phase" == check ]]; then return; fi
+    if [[ "${installed:-}" != "$hash" || "$dst" -ef "$src" ]]; then
+        tmp_agent=$(mktemp "$agent_dir/.supercodex.XXXXXX")
+        cat "$src" > "$tmp_agent"
+        [[ "$(git -C / hash-object --stdin < "$tmp_agent")" == "$hash" ]] || fail "Source changed during install: $src"
+        mv -f "$tmp_agent" "$dst"
+        tmp_agent=
+        echo "Installed $dst from $src"
+    fi
+    printf '%s %s\n' "$hash" "$name" >> "$tmp_manifest"
+}
+
 install_handoff_ignore() {
     if [[ "$ignore_file" == /dev/null ]]; then
         echo "Global Git ignores disabled via /dev/null. Skipping handoff pattern." >&2
@@ -101,6 +136,15 @@ install_handoff_ignore() {
     echo "Added $handoff_pattern to $ignore_file"
 }
 
+tmp_agent=
+tmp_manifest=
+cleanup_agent_files() {
+    local path
+    for path in "$tmp_agent" "$tmp_manifest"; do
+        if [[ -f "$path" ]]; then unlink "$path"; fi
+    done
+}
+trap cleanup_agent_files EXIT
 for phase in check install; do
     if [[ "$phase" == install ]]; then install_handoff_ignore; fi
     for file in "$repo"/*/SKILL.md; do
@@ -108,10 +152,17 @@ for phase in check install; do
         skill=${file%/*}
         link_item "$skill" "$HOME/.agents/skills/${skill##*/}"
     done
+    if [[ "$phase" == install ]]; then
+        mkdir -p "$agent_dir"
+        tmp_manifest=$(mktemp "$manifest.XXXXXX")
+    fi
     for file in "$repo"/agents/*.toml; do
-        [ -s "$file" ] || continue
-        link_item "$file" "$codex_home/agents/${file##*/}"
+        install_agent "$file"
     done
+    if [[ "$phase" == install ]]; then
+        mv -f "$tmp_manifest" "$manifest"
+        tmp_manifest=
+    fi
     for name in "${planning_skills[@]}"; do
         link_item "$planning/$name" "$HOME/.agents/skills/$name"
     done
