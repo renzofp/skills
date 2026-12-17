@@ -14,6 +14,7 @@ Stay read-only by default and respect project permissions. Without separate auth
 Handle simple reports directly. For complex cases, select the relevant `agent_type`.
 
 - Use `debugger` for failures and `behavior_validator` for disputed regressions.
+- Use `change_auditor` for scope reviews, unnecessary complexity, overengineering and simplification assessments.
 - Use `architect` for proposed architectural changes and `security_reviewer` for sensitive access or data exposure.
 - Use `context_explorer` for unfamiliar code only when available and permitted by project search rules.
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Recheck"
+  short_description: "Review existing code against updated project rules"
