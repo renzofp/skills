@@ -39,6 +39,15 @@ Follow the [worktree policy](../instructions/worktrees.md) for baseline comparis
 
 Follow project conventions. Reuse coverage and write or extend tests for gaps. Reproduce the original workflow, verify expected outcomes and check relevant regressions. Isolate sessions, accounts and mutable test data.
 
+### External integrations
+
+- For each affected service, prefer its real sandbox for supported integration checks. Keep unit tests deterministic and mock unrelated services. Where project rules require mocks, keep those tests isolated and exercise the sandbox separately when permitted.
+- Verify the effective endpoints, credentials and account belong to the sandbox before sending test data. Use synthetic inputs and the application's client where possible. Never use production, expose secrets or treat configured credentials as authorization. If approval is required, request it for the planned operations and cleanup while continuing independent checks.
+- For authorized writes, use unique test identifiers, verify remote state and clean up only records created by this run. After an uncertain write, reconcile before retrying. Stop further writes if the outcome cannot be established.
+- If a sandbox is unavailable, unverified, unauthorized or cannot reproduce a case, use mocks for that case. Report sandbox and mocked outcomes separately, including fallback reasons and any remaining test records. Preserve sandbox failures even if mocks pass.
+
+### Local and browser checks
+
 1. **Database** — Start a local test database if needed.
 2. **Unit tests** — Write focused tests for affected logic and edge cases. Run them and related existing tests against the final changes.
 3. **Server** — If the app is offline, start a temporary local server or ask the user to start it if necessary. Stop any server you started when verification ends.

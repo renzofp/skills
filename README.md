@@ -39,8 +39,8 @@ agreeing on a fix, try `$overnight Implement and validate the agreed pagination 
 | [`$grilling`](third-party-skills/grilling/SKILL.md) | Run the interview and spec approval workflow shared by both grilling skills. |
 | [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Clarify vocabulary and maintain glossaries and decision records. |
 
-Open the Markdown guide alongside your IDE diff. `$review` defaults to
-`.supercodex/reviews/<branch-slug>.md`. Check whether the file is ignored
+Open the Markdown guide alongside your IDE diff. `$review` saves
+`<branch-slug>.md` in the project root. Check whether the file is ignored
 before staging changes. Refreshes preserve notes and reopen affected items.
 
 ```text

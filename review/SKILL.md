@@ -35,7 +35,9 @@ Finish with what can be skimmed and why, plus material gaps. Avoid reproducing t
 
 ## Save and refresh
 
-Use the user's path or a matching existing guide. Default to `.supercodex/reviews/<branch-slug>.md` under the target project, preferring an existing ignored review location. Sanitize the branch into a single filename and check for collisions. Flag an unignored output. Preserve unrelated files. If writing is prohibited, provide the guide in chat.
+Save `<branch-slug>.md` directly in the target project's root unless the user specifies another path. Sanitize the branch into a single filename and check for collisions. Never overwrite an unrelated file. Flag an unignored output. If writing is prohibited, provide the guide in chat.
+
+Refresh the guide at the destination. If it is absent, use a matching legacy guide in `.supercodex/reviews/` as the starting point, rebase relative links for the new location and leave the original intact.
 
 On reruns compare the prior tip with the current tip and check for base changes. For `since last review`, lead with the delta and refresh affected sections in place. Preserve human notes and checked items for unchanged behavior. Reopen affected topics when callers, dependencies, contracts or implementation change and explain why. Label removed topics and keep their notes. Never mark an item reviewed on the human's behalf. If history or a prior snapshot is missing, state the gap and use a full comparison. Preserve uncertain progress as needing confirmation.
 
