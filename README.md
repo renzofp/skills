@@ -30,13 +30,13 @@ Send one prompt at a time and skip unnecessary steps.
 | --- | --- |
 | Understand existing behaviour | `$explain` |
 | Fix a bug or assess Copilot comments | `$inspect` → agree on findings and fix → `$attack` → `$validate` |
-| Design a feature | `$grill-me` or `$grill-with-docs` → approve spec → `$plan` if needed → approve approach |
+| Design a feature | `$grill-me` or `$grill-with-docs` → approve spec → `$plan` if needed → confirm open design choices → approve plan |
 | Build a large feature | For each approved package, run `$attack` → `$validate` → `$review`. Validate the integrated workflows at the end. |
 | Work unattended | Agree on scope and acceptance criteria → `$overnight` → `$review` |
 | Check existing work | `$validate` for behaviour or `$review` for an IDE walkthrough. Use `$inspect` for disputed findings. |
 | Prevent recurring mistakes | `$correct` → approve any changes → `$recheck` if rules changed |
 
-**Spec or plan approval alone never authorizes implementation.** Specify the scope separately.
+**Approving a spec, design or plan doesn't authorize implementation.** Specify the scope separately.
 
 ```text
 $plan Break the approved redesign into work packages.
@@ -59,7 +59,7 @@ automatically. Invoke the others by name.
 | [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) | Run the same interview while recording project terminology and significant decisions. |
 | [`$grilling`](third-party-skills/grilling/SKILL.md) | Shared interview and spec approval process behind both skills. Rarely needed directly. |
 | [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Resolve ambiguous terms against code and maintain glossaries and architecture decision records. |
-| [`$plan`](plan/SKILL.md) | Turn a ticket, spec or agreed fix into a technical approach. Compare tradeoffs, order dependencies and define or revise work packages and checks. |
+| [`$plan`](plan/SKILL.md) | Work through open technical choices in rounds. Review and revise the stack, tables, columns, constraints and relationships before finalizing dependent work packages. |
 | [`$attack`](attack/SKILL.md) | Implement agreed scope with specialists, independent correctness and complexity reviews, and unit tests. Leave browser checks to validation. |
 | [`$validate`](validate/SKILL.md) | Check requirements and branch attribution with unit tests, Playwright and manual browser checks where applicable. May edit tests and test helpers only. |
 | [`$overnight`](overnight/SKILL.md) | Run `$attack` and `$validate` unattended. Defer unresolved decisions. Allow one correction and revalidation round, even across resumes. |

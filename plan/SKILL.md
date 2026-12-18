@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Create or revise a technical implementation plan for an agreed change, ticket, specification or diagnosed issue. Use to compare approaches, sequence dependencies and define work packages before implementation.
+description: Create or revise an implementation plan for an agreed change. Work through technology and schema choices with the user, then sequence dependencies and define work packages.
 ---
 
 # Plan
@@ -21,8 +21,35 @@ reused and which assumptions remain unverified.
 
 Recommend the smallest complete approach. Compare alternatives only where
 the tradeoff matters. Surface relevant compatibility, data integrity, failure
-recovery and rollout constraints. Group consequential choices for the user,
-recommend answers and revise affected work after decisions.
+recovery and rollout constraints.
+
+## Agree on the technical design
+
+Interview the user when material decisions remain. Skip settled topics and
+use project conventions for routine details. Consider architecture, interfaces,
+security, concurrency, performance and operating costs where relevant.
+
+For new projects, propose a coherent technology stack. For existing projects,
+explain why any departure, substantial dependency or new infrastructure is
+worth its cost. Let the user choose among viable approaches.
+
+For material database work, design the actual schema with the user. Show
+proposed tables and their purpose, or a before-and-after comparison of affected
+tables. Include column names, types, nullability, defaults, primary and foreign
+keys, uniqueness, checks and relevant indexes. Show how tables relate, including
+cardinality, optionality, join tables and deletion rules. Use a diagram when
+helpful. Explain effects on existing records, migrations and compatibility.
+
+In each round, group and number the questions whose prerequisites are settled.
+Offer a concrete recommendation the user can accept with “yes” or adjust.
+Explain meaningful alternatives and consequences. Invite changes to the tables,
+columns and relationships themselves. Wait for answers before resolving dependent
+choices, then show the revised proposal and flag any new conflicts.
+
+When an interview was needed, present the consolidated design, including the
+revised schema where applicable, for explicit user confirmation. Keep dependent
+work packages provisional until confirmed. Design confirmation is separate
+from final plan approval and grants no implementation permissions.
 
 ## Order the work
 
