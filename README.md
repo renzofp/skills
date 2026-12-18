@@ -28,6 +28,7 @@ agreeing on a fix, try `$overnight Implement and validate the agreed pagination 
 | --- | --- |
 | [`$inspect`](inspect/SKILL.md) | Investigate a report read-only. Check the cause, impact and proposed remedy. |
 | [`$attack`](attack/SKILL.md) | Implement an agreed change, review it independently and run unit tests. Leave browser checks to validation. |
+| [`$review`](review/SKILL.md) | Generate a human review guide with prioritized diffs, callers, side effects and a checklist for your IDE. |
 | [`$recheck`](recheck/SKILL.md) | Review existing code against updated rules without edits or tests. |
 | [`$validate`](validate/SKILL.md) | Check branch attribution and behavior with tests, Playwright and manual browser checks. May edit tests, never application code. |
 | [`$overnight`](overnight/SKILL.md) | Run attack and validation unattended, with at most one correction and revalidation round. |
@@ -37,6 +38,16 @@ agreeing on a fix, try `$overnight Implement and validate the agreed pagination 
 | [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) | Refine a plan and record terminology and decisions in the project. |
 | [`$grilling`](third-party-skills/grilling/SKILL.md) | Run the interview and spec approval workflow shared by both grilling skills. |
 | [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Clarify vocabulary and maintain glossaries and decision records. |
+
+Open the Markdown guide alongside your IDE diff. `$review` defaults to
+`.supercodex/reviews/<branch-slug>.md`. Check whether the file is ignored
+before staging changes. Refreshes preserve notes and reopen affected items.
+
+```text
+$review
+$review against main
+$review since last review
+```
 
 After a rule change, try `$recheck Review the pagination implementation against the updated query guidelines.`
 
@@ -122,6 +133,9 @@ It records installed hashes in `$CODEX_HOME/.supercodex-agents` to refresh
 unchanged copies safely. If a local edit or unrelated link conflicts, installation
 stops before making changes. Compare the files, merge any wanted changes into
 Supercodex, then move the conflicting file aside and rerun.
+
+To add just `$review` to an existing installation, run `bash link.sh review`
+from this checkout and open a fresh chat.
 
 Linked skill edits take effect without reinstalling. Rerun after adding or
 renaming skills or roles. Check for obsolete files and links after renames.
