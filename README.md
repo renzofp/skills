@@ -1,159 +1,149 @@
 # Supercodex
 
-Supercodex gives Codex reusable skills and specialist agents for planning,
-investigating, implementing and validating changes.
+Codex skills and specialist agents for understanding, planning, building and checking software.
 
-## How to use Supercodex
+## Installation
 
-1. **Install.** On macOS or Linux with Git installed, run `bash install.sh`
-   from the Supercodex checkout. Keep it in place. The [installer](#what-the-installer-changes)
-   uses only local files and updates global Codex instructions and Git ignores.
-2. **Open your project** in a fresh Codex chat. Work from the repository you
-   want to change. No per-project setup is required.
-3. **Type a skill name and your request** in chat. Start anywhere. For a bug,
-   send these prompts one at a time, agreeing on the fix before `$attack`.
+On macOS or Linux with Git installed, run this from the Supercodex checkout.
 
-```text
-$inspect Can a real caller trigger duplicate search results?
-$attack Implement the pagination fix we agreed on.
-$validate Confirm paging returns each result once, including after reload.
+```sh
+bash install.sh
 ```
 
-Already have a change? Go straight to `$validate`. For unattended work after
-agreeing on a fix, try `$overnight Implement and validate the agreed pagination fix.`
+Keep the checkout in place. Open your project in a fresh Codex chat.
+[See what the installer changes](#what-the-installer-changes).
+
+<details>
+<summary>Updating skills and agents</summary>
+
+Linked skill edits need no reinstall. To add individual top-level skills, run
+`bash link.sh explain plan` here and open a fresh chat. For other additions, renames or
+[role](agents/) changes, rerun `bash install.sh` and restart Codex.
+
+</details>
+
+## Workflow cheat sheet
+
+Send one prompt at a time and skip unnecessary steps.
+
+| Goal | Suggested sequence |
+| --- | --- |
+| Understand existing behaviour | `$explain` |
+| Fix a bug or assess Copilot comments | `$inspect` → agree on findings and fix → `$attack` → `$validate` |
+| Design a feature | `$grill-me` or `$grill-with-docs` → approve spec → `$plan` if needed → approve approach |
+| Build a large feature | For each approved package, run `$attack` → `$validate` → `$review`. Validate the integrated workflows at the end. |
+| Work unattended | Agree on scope and acceptance criteria → `$overnight` → `$review` |
+| Check existing work | `$validate` for behaviour or `$review` for an IDE walkthrough. Use `$inspect` for disputed findings. |
+| Prevent recurring mistakes | `$correct` → approve any changes → `$recheck` if rules changed |
+
+**Spec or plan approval alone never authorizes implementation.** Specify the scope separately.
+
+```text
+$plan Break the approved redesign into work packages.
+$plan Revise WP-02 to preserve the existing API contract.
+$attack Implement WP-01 only.
+$validate Check that paging returns each result once, including after reload.
+$review Include my uncommitted changes.
+```
 
 ## Choose a skill
 
+Codex can select `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
+automatically. Invoke the others by name.
+
 | Skill | When to use it |
 | --- | --- |
-| [`$inspect`](inspect/SKILL.md) | Investigate a report read-only. Check the cause, impact and proposed remedy. |
-| [`$attack`](attack/SKILL.md) | Implement an agreed change, review it independently and run unit tests. Leave browser checks to validation. |
-| [`$review`](review/SKILL.md) | Generate a human review guide with prioritized diffs, callers, side effects and a checklist for your IDE. |
-| [`$recheck`](recheck/SKILL.md) | Review existing code against updated rules without edits or tests. |
-| [`$validate`](validate/SKILL.md) | Check branch attribution and behavior with tests, Playwright and manual browser checks. May edit tests, never application code. |
-| [`$overnight`](overnight/SKILL.md) | Run attack and validation unattended, with at most one correction and revalidation round. |
-| [`$create-validation-skill`](create-validation-skill/SKILL.md) | Preview apps or generate validation guides and feature maps for one or more apps. |
-| [`$correct`](third-party-skills/correct/SKILL.md) | Investigate repeated corrections or ineffective instructions and propose prevention. Starts read-only. |
-| [`$grill-me`](third-party-skills/grill-me/SKILL.md) | Refine a plan in chat. |
-| [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) | Refine a plan and record terminology and decisions in the project. |
-| [`$grilling`](third-party-skills/grilling/SKILL.md) | Run the interview and spec approval workflow shared by both grilling skills. |
-| [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Clarify vocabulary and maintain glossaries and decision records. |
+| [`$explain`](explain/SKILL.md) | “What calls this endpoint?” Trace callers, data flow, rules and downstream effects across systems. Save docs only on explicit request. |
+| [`$inspect`](inspect/SKILL.md) | “Is this a bug?” Investigate a report or proposed fix read-only. Get a verdict, evidence, impact and recommended action. |
+| [`$grill-me`](third-party-skills/grill-me/SKILL.md) | Challenge an idea and agree on scope, scenarios and acceptance criteria in chat. |
+| [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) | Run the same interview while recording project terminology and significant decisions. |
+| [`$grilling`](third-party-skills/grilling/SKILL.md) | Shared interview and spec approval process behind both skills. Rarely needed directly. |
+| [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Resolve ambiguous terms against code and maintain glossaries and architecture decision records. |
+| [`$plan`](plan/SKILL.md) | Turn a ticket, spec or agreed fix into a technical approach. Compare tradeoffs, order dependencies and define or revise work packages and checks. |
+| [`$attack`](attack/SKILL.md) | Implement agreed scope with specialists, independent correctness and complexity reviews, and unit tests. Leave browser checks to validation. |
+| [`$validate`](validate/SKILL.md) | Check requirements and branch attribution with unit tests, Playwright and manual browser checks where applicable. May edit tests and test helpers only. |
+| [`$overnight`](overnight/SKILL.md) | Run `$attack` and `$validate` unattended. Defer unresolved decisions. Allow one correction and revalidation round, even across resumes. |
+| [`$review`](review/SKILL.md) | Prepare a human review guide with prioritized diffs, callers, side effects and an IDE checklist. Runs no tests. |
+| [`$recheck`](recheck/SKILL.md) | Compare existing code against current rules. Separate bugs from convention violations without edits or tests. |
+| [`$correct`](third-party-skills/correct/SKILL.md) | Investigate a correction, recurring mistakes or conflicting instructions. Propose prevention and wait for approval before editing. |
+| [`$create-validation-skill`](create-validation-skill/SKILL.md) | Preview apps or create and refresh reusable [validation guides](#project-validation). |
 
-Open the Markdown guide alongside your IDE diff. `$review` saves
-`<branch-slug>.md` in the project root. Check whether the file is ignored
-before staging changes. Refreshes preserve notes and reopen affected items.
+## What gets saved
 
-```text
-$review
-$review against main
-$review since last review
-```
+- **Plans.** Small plans stay in chat. Substantial plans save automatically in the
+  project's planning location or `.supercodex/plans/<task-slug>.md`. Say “chat only”
+  or specify a path to override. Revisions preserve unaffected package IDs.
+- **Reviews.** `$review against main` compares committed changes from the merge base
+  to the branch tip. Request local changes explicitly. Open `<branch-slug>.md` in
+  the project root alongside your diff. `$review since last review` keeps notes
+  and reopens affected items.
+- **Progress.** The coordinator maintains one [living handoff](instructions/working-agreements.md#living-handoffs)
+  for each overnight run or substantial task that's costly to resume.
+  It records progress, checks, blockers and the next authorized action.
 
-After a rule change, try `$recheck Review the pagination implementation against the updated query guidelines.`
-
-Invoke `$correct` explicitly for a specific correction, a history review or an
-instruction audit. It asks before changing anything.
-
-```text
-$correct We keep adding retries when the server isn't ready. How can we prevent that?
-$correct Review this project's last five available Codex chats for recurring mistakes.
-$correct Check whether our review instructions conflict or duplicate each other.
-```
+Check plans and review guides before staging. Only handoffs are added to Git ignores.
 
 ## Project validation
 
-**`$validate` works without setup.** To teach it recurring workflows, use
-`$create-validation-skill`. It targets **one app by default**.
+Guides are optional. Choose one app (default), a read-only preview without
+launching apps, or a batch. Batch writes wait for your selection by number,
+name, `all`, `new only` or `cancel`. You can reuse a recent preview.
 
 ```text
-$create-validation-skill Map pagination and empty results in the search app.
+$create-validation-skill Map pagination in the search app.
+$create-validation-skill Preview all apps under ~/projects.
+$create-validation-skill Create guides for all apps under ~/projects.
 ```
 
-For a workspace, choose one of these prompts.
-
-**Discovery only** lists apps, proposed paths and skipped or blocked targets
-without writing files or running apps.
-
-```text
-$create-validation-skill Preview all apps under ~/projects. Don't write anything.
-```
-
-**Batch** starts with a numbered list and asks which apps to include before
-writing anything. Reply with numbers (`1, 3`), app names, `all`, `new only`
-or `cancel`. You can also select directly from a recent discovery preview.
-
-```text
-$create-validation-skill Create validation skills for all apps under ~/projectsplus.
-```
-
-Only selected apps get guides. The summary lists results and blockers per app.
-
-Review and version each `.agents/skills/validate-<app>/` directory at the
-owning repository root. A monorepo can have several. Each contains `SKILL.md`,
-`agents/openai.yaml` and `features/*.md` maps. Rerun for affected workflows
-when they change.
-
-`$validate` (including inside `$overnight`) uses the matching guide and relevant
-maps automatically. It checks them against current requirements and code,
-skips ambiguous matches and fills gaps from source and tests. It never creates
-or updates guides. Reports show the action and observed result, such as a
-saved preference surviving reload.
+Version each app's `.agents/skills/validate-<app>/` in its repository. Rerun the
+generator to refresh feature maps. `$validate` and `$overnight` automatically read
+matching guides, skip ambiguous matches and fill gaps from code and tests.
 
 ## Coordination and permissions
 
-Edit [role definitions](agents/) here. Skills can fall back to generic agents.
-See [delegation](instructions/delegation.md) for role selection and review.
-`context_explorer` requires a separate jbcontext setup.
-Use one [living handoff](instructions/working-agreements.md#living-handoffs)
-for overnight runs and substantial work that would be costly to resume.
+The [coordinator](instructions/delegation.md) integrates specialist work, parallelizes
+independent edits and routes sensitive changes for security review.
+`context_explorer` requires separate jbcontext setup.
 
-Stay in the current checkout by default. Get explicit approval before creating or
-removing a [worktree](instructions/worktrees.md), even overnight. No skill grants
-Git or deployment permissions.
+Project restrictions apply. Skills grant no Git or deployment permissions.
+Creating or removing [worktrees](instructions/worktrees.md) requires explicit
+approval, even overnight.
 
 ## What the installer changes
 
-| Destination | What changes |
+`bash install.sh` uses local files. `CODEX_HOME` overrides `~/.codex`.
+
+| Destination | Change |
 | --- | --- |
-| `~/.agents/skills/` | Links all top-level skills and five third-party adaptations. |
-| `~/.codex/agents/` | Installs the seven [role definitions](agents/) as regular TOML files. |
-| Global `AGENTS.md` or nonempty `AGENTS.override.md` | Appends one reference to the [working agreements](instructions/working-agreements.md) and [delegation policy](instructions/delegation.md). |
+| `~/.agents/skills/` | Links all skills to this checkout. |
+| `~/.codex/agents/` | Copies seven [specialist roles](agents/) as regular TOML files. |
+| Global `AGENTS.md` or nonempty `AGENTS.override.md` | Links the [working agreements](instructions/working-agreements.md) and [delegation policy](instructions/delegation.md). |
 | Global Git ignore file | Adds `.supercodex/handoffs/` once. Tracked files stay tracked. |
 
-`CODEX_HOME` overrides `~/.codex`. The installer respects global
-`core.excludesFile`, falling back to `$XDG_CONFIG_HOME/git/ignore` or
-`~/.config/git/ignore`. Setting the file to `/dev/null` skips this step.
+<details>
+<summary>Conflicts, renames and Git ignore settings</summary>
 
-### Updating skills and agents
+Edit roles here. Linked roles may appear in Codex but fail to launch. The installer
+replaces links to these definitions, adopts identical copies and uses hashes in
+`$CODEX_HOME/.supercodex-agents` to refresh unchanged copies. On conflict, compare
+files, merge wanted edits into Supercodex, move the conflicting file aside and rerun.
+Check obsolete links after renames. Only known broken legacy `verify` links are retired.
 
-**Edit roles in [agents/](agents/)**, then rerun `bash install.sh` and restart
-Codex. Linked roles can appear in the catalog but fail to launch. The installer
-replaces links pointing to these definitions and adopts identical copies.
-It records installed hashes in `$CODEX_HOME/.supercodex-agents` to refresh
-unchanged copies safely. If a local edit or unrelated link conflicts, installation
-stops before making changes. Compare the files, merge any wanted changes into
-Supercodex, then move the conflicting file aside and rerun.
+The installer respects `core.excludesFile`, falling back to
+`$XDG_CONFIG_HOME/git/ignore` or `~/.config/git/ignore`. Setting the file to
+`/dev/null` skips the ignore update.
 
-To add just `$review` to an existing installation, run `bash link.sh review`
-from this checkout and open a fresh chat.
-
-Linked skill edits take effect without reinstalling. Rerun after adding or
-renaming skills or roles. Check for obsolete files and links after renames.
-Only known broken legacy `verify` links are retired automatically.
-
-Optional flags
-`--git-rules` and `--linus /absolute/path/to/linus` can be combined. The latter
-links the Linus checkout's `.agents/toolkit` to Supercodex.
+</details>
 
 ## Optional Git rules
 
-Review [git.rules](rules/git.rules), run `bash install.sh --git-rules` and
-restart Codex. This links the file into `~/.codex/rules/`.
+Review [git.rules](rules/git.rules), run `bash install.sh --git-rules` and restart
+Codex. This links the file into `~/.codex/rules/`. Add `--linus /absolute/path/to/linus`
+independently or alongside this flag to link that checkout's `.agents/toolkit` to Supercodex.
 
 Outside the sandbox, [Codex rules](https://developers.openai.com/codex/rules/)
 forbid the `git reset --hard` prefix and prompt for listed commands such as
-`git push` and `git reset --soft`. Prefixes like `git -C repo push` differ.
-Project restrictions still apply. Check a match without executing Git.
+`git push`. Prefixes like `git -C repo push` differ. Check a match without running Git.
 
 ```sh
 codex execpolicy check --rules rules/git.rules -- git push origin main
@@ -162,13 +152,11 @@ codex execpolicy check --rules rules/git.rules -- git push origin main
 ## Third-party skills and attribution
 
 [`$correct`](third-party-skills/correct/SKILL.md) adapts
-[Lauren Tan’s (@poteto) pstack skill](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md),
-© 2026 Lauren Tan, under the [MIT license](third-party-skills/correct/LICENSE).
-Supercodex separates investigation from approved changes and leaves lint and CI
-setup to the project.
+[Lauren Tan’s pstack skill](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md),
+© 2026 Lauren Tan, [MIT](third-party-skills/correct/LICENSE).
+It separates investigation from approved changes and leaves lint and CI setup to the project.
 
-The four planning adaptations of [Matt Pocock’s skills](https://github.com/mattpocock/skills),
-© 2026 Matt Pocock, retain the [MIT license](third-party-skills/LICENSE).
-They use sibling skills, explicit spec approval and project documentation paths.
-Edit them here. Compare with [upstream 61703f8](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills).
-`skills-lock.json` records three original imports. Its hashes predate customization.
+The four interview and domain skills adapt [Matt Pocock’s work](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills),
+© 2026 Matt Pocock, [MIT](third-party-skills/LICENSE). They use sibling skills,
+explicit spec approval and project documentation paths. The three original
+[import hashes](third-party-skills/skills-lock.json) predate customization.

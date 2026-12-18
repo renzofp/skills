@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain"
+  short_description: "Trace how code, data and workflows fit together"
+  default_prompt: "Use $explain to trace this workflow from its entry point to the observable result."
